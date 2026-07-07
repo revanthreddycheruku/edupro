@@ -1,0 +1,79 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div class="bg-zinc-900 text-white min-h-screen">
+      <header class="flex items-center justify-between p-4 bg-zinc-800">
+        <div class="flex items-center space-x-2">
+          <img src="https://www.canva.com/design/DAF9TT-k_-g/i_mjKoijUTfl6Pz1mhw-jA/edit" alt="Logo" class="rounded-full">
+          <span class="text-xl font-bold">Edx</span>
+        </div>
+        <nav class="space-x-4">
+    
+          <a href="/" class="text-yellow-500">Home</a>
+          <a href="/techniques" class="hover:text-yellow-500">Techniques</a>
+          <a href="/pomodoro" class="hover:text-yellow-500">Pomodoro</a>
+          <a href="/reserveday" class="hover:text-yellow-500">Reserve Day</a>
+          <a href="bigfrog" class="hover:text-yellow-500">Big-Frog</a>
+          <a href="/chocolate" class="hover:text-yellow-500">Chocolate</a>
+          <a href="/file_list" class="hover:text-yellow-500">File Viewer</a>
+          <a href="/contact" class="hover:text-yellow-500">Contact</a>
+          <a href="/games" class="hover:text-yellow-500">Games</a>
+          <a href="/edxai/botx" class="hover:text-yellow-500">botX</a>
+          <a href="/edxai/quizx" class="hover:text-yellow-500">quizX</a>
+          {% if user.is_authenticated %}
+          <a href="/profile" class="hover:text-yellow-500">{{user.username}}</a>
+          {% else %}
+          <a href="/accounts/login" class="hover:text-yellow-500">Login</a>
+          {% endif %}
+        </nav>
+      </header> <div class="p-8">
+  <form class="space-y-4">
+    <div class="flex items-center">
+      <label for="start-date" class="mr-2">Start Date:</label>
+      <input type="text" id="start-date" class="border border-zinc-300 p-2 rounded" placeholder="dd-mm-yyyy">
+    </div>
+    <div class="flex items-center">
+      <label for="end-date" class="mr-2">End Date:</label>
+      <input type="text" id="end-date" class="border border-zinc-300 p-2 rounded" placeholder="dd-mm-yyyy">
+    </div>
+    <div class="flex items-center">
+      <label for="reserve-day" class="mr-2">Reserve Day:</label>
+      <input type="text" id="reserve-day" class="border border-zinc-300 p-2 rounded" placeholder="dd-mm-yyyy">
+    </div>
+  </form>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const dateInputs = document.querySelectorAll('input[type="text"]');
+    dateInputs.forEach(input => {
+      input.addEventListener('focus', (e) => {
+        const calendar = document.createElement('div');
+        calendar.className = 'absolute mt-2 p-4 bg-white border border-zinc-300 rounded shadow-lg';
+        calendar.innerHTML = `
+          <div class="flex justify-between items-center mb-2">
+            <button class="text-zinc-500">&lt;</button>
+            <span>June, 2024</span>
+            <button class="text-zinc-500">&gt;</button>
+          </div>
+          <div class="grid grid-cols-7 gap-2 text-center">
+            <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+            ${Array.from({ length: 30 }, (_, i) => <button class="p-2 ${i === 4 ? 'bg-blue-500 text-white' : 'bg-zinc-100'}">${i + 1}</button>).join('')}
+          </div>
+          <div class="flex justify-between mt-2">
+            <button class="text-blue-500">Clear</button>
+            <button class="text-blue-500">Today</button>
+          </div>
+        `;
+        input.parentNode.appendChild(calendar);
+        calendar.style.left = '${ input.offsetLeft}px';
+        calendar.style.top = '${ input.offsetTop + input.offsetHeight}px';
+      });
+    });
+  });
+</script>
+  </body>
+</html>

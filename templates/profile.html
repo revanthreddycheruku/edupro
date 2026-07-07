@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+            color:white
+        }
+        h3{
+            color:yellow
+        }
+        button {
+            background-color: yellow;
+        }
+        .buttons button { 
+            transition: transform 0.4s ease-in-out;
+        }
+        .buttons button:hover{
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <main class="flex-grow flex flex-col items-right justify-right p-4">
+       <h3> Name: </h3>{{user.first_name}} {{user.last_name}}<br><br>
+    <h3> Username: </h3>{{user.username}}<br><br>
+<h3> Email: </h3>{{user.email}}
+<button><a href="/accounts/logout">Logout</a></button>
+    </main>
+</body>
+</html>

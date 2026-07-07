@@ -1,0 +1,86 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div class="bg-zinc-900 text-white min-h-screen">
+      <header class="flex items-center justify-between p-4 bg-zinc-800">
+        <div class="flex items-center space-x-2">
+          <img src="https://www.canva.com/design/DAF9TT-k_-g/i_mjKoijUTfl6Pz1mhw-jA/edit" alt="Logo" class="rounded-full">
+          <span class="text-xl font-bold">Edx</span>
+        </div>
+        <nav class="space-x-4">
+    
+          <a href="/" class="hover:text-yellow-500">Home</a>
+          <a href="/techniques" class="hover:text-yellow-500">Techniques</a>
+          <a href="/pomodoro" class="hover:text-yellow-500">Pomodoro</a>
+          <a href="/reserveday" class="hover:text-yellow-500">Reserve Day</a>
+          <a href="bigfrog" class="hover:text-yellow-500">Big-Frog</a>
+          <a href="/chocolate" class="hover:text-yellow-500">Chocolate</a>
+          <a href="/file_list" class="hover:text-yellow-500">File Viewer</a>
+          <a href="/contact" class="text-yellow-500">Contact</a>
+          <a href="/games" class="hover:text-yellow-500">Games</a>
+          <a href="/edxai/botx" class="hover:text-yellow-500">botX</a>
+          <a href="/edxai/quizx" class="hover:text-yellow-500">quizX</a>
+          {% if user.is_authenticated %}
+          <a href="/profile" class="hover:text-yellow-500">{{user.username}}</a>
+          {% else %}
+          <a href="/accounts/login" class="hover:text-yellow-500">Login</a>
+          {% endif %}
+        </nav>
+  </header>
+  <main class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="bg-zinc-800 p-4 rounded-lg">
+      <img src="https://th.bing.com/th/id/OIG3._Ffc830DGmQff7nrKOXg?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Dark Chocolate" class="rounded-lg mb-4">
+      <h3 class="text-sm text-zinc-400">DARK CHOCOLATE</h3>
+      <h2 class="text-xl font-bold">MATHS</h2>
+      <p>Helps in brain activation</p>
+    </div>
+    <div class="bg-zinc-800 p-4 rounded-lg">
+      <img src="https://th.bing.com/th/id/OIG2.mI4I3Wf8qTnfGki9bgSb?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Strawberry" class="rounded-lg mb-4">
+      <h3 class="text-sm text-zinc-400">STRAWBERRY</h3>
+      <h2 class="text-xl font-bold">LANGUAGES</h2>
+      <p>Helps in learning new languages</p>
+    </div>
+    <div class="bg-zinc-800 p-4 rounded-lg">
+      <img src="https://th.bing.com/th/id/OIG3.LZ4MicJWVsJ1ZKheYgDM?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Peanut" class="rounded-lg mb-4">
+      <h3 class="text-sm text-zinc-400">PEANUT</h3>
+      <h2 class="text-xl font-bold">GEOMETRICAL SUBJECT</h2>
+      <p>Subjects which needs concentration</p>
+    </div>
+    <div class="bg-zinc-800 p-4 rounded-lg">
+      <img src="https://th.bing.com/th/id/OIG3.T8ngGsViDOeCwJs4kNS2?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Milk" class="rounded-lg mb-4">
+      <h3 class="text-sm text-zinc-400">MILK</h3>
+      <h2 class="text-xl font-bold">WRITTEN WORKS</h2>
+      <p>Suggested for Notes preparation</p>
+    </div>
+    <div class="bg-zinc-800 p-4 rounded-lg">
+      <img src="https://th.bing.com/th/id/OIG1.zHvSRrvWa2bg6FGwkj_j?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Coffee" class="rounded-lg mb-4">
+      <h3 class="text-sm text-zinc-400">COFFEE</h3>
+      <h2 class="text-xl font-bold">ROARING SUBJECTS</h2>
+      <p>Subjects which needs energy</p>
+    </div>
+    <div class="bg-zinc-800 p-4 rounded-lg">
+      <img src="https://placehold.co/300x200" alt="White" class="rounded-lg mb-4">
+      <h3 class="text-sm text-zinc-400">WHITE</h3>
+      <h2 class="text-xl font-bold">WRITTING SUBJECTS</h2>
+      <p>Subjects which needs creativity</p>
+    </div>
+    <div class="bg-zinc-800 p-4 rounded-lg">
+      <img src="https://th.bing.com/th/id/OIG1.2ZN1uVP29x5O0dWv8u1D?w=270&h=270&c=6&r=0&o=5&pid=ImgGn" alt="Chewing Gum" class="rounded-lg mb-4">
+      <h3 class="text-sm text-zinc-400">CHEWING GUM</h3>
+      <h2 class="text-xl font-bold">BREAKS</h2>
+      <p>Suggested for relaxation</p>
+    </div>
+    <div class="bg-zinc-800 p-4 rounded-lg">
+      <img src="https://th.bing.com/th/id/OIG1.vpu8kB_B08MYaKtcfc.U?w=270&h=270&c=6&r=0&o=5&pid=ImgGn" alt="Coconut" class="rounded-lg mb-4">
+      <h3 class="text-sm text-zinc-400">COCONUT</h3>
+      <h2 class="text-xl font-bold">BREAKS</h2>
+      <p>Suggested for relaxation</p>
+    </div>
+  </main>
+</div>
+  </body>
+</html>

@@ -1,0 +1,293 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body{
+           /* background-color: #759f9b; */
+           background: url('newbackground.png');
+           background-repeat: no-repeat;
+           background-position: center;
+           background-size: contain;
+            color: black;
+        }
+        
+        .container{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .timer{
+            font-size: 50px;
+            font-weight: bolder;
+            margin-bottom: 30px;
+            initial-letter: 4.5px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.9), 0px 0px 20px rgba(0,0,0,0.9), 0px 0px 30px rgba(0,0,0,0.5);
+            background-color: #fff;
+            opacity: 0.5;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+        
+        
+        #time{
+            font-size: 50px;
+            color: black;
+        }
+        
+        
+        .container h1{
+            font-size: 22px;
+            margin: 10px 0 30px 0;
+        }
+        
+        .buttons {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .buttons button {
+            font-size: 22px;
+            font-weight: 700;
+            padding: 16px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            background-color: var(--clr);
+            color: #fff;
+            transition: transform 0.4s ease-in-out;
+        }
+        
+        .buttons button:hover{
+            transform: scale(1.1);
+        
+        }
+        
+        #cmd {
+            color: white;
+        }
+        
+        .pomoCountsDisplay{
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin-top: 30px;
+            animation: swipe-up 1s ease-in;
+        }
+        
+        .pomoCountsDisplay span{
+            font-size: 50px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .pomoCountsDisplay p{
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            
+        }
+        
+        @keyframes swipe-up {
+            0%{
+                opacity: 0;
+                transform: translateY(50%);
+            }
+            100%{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media screen and (max-width:520px){
+            .container{
+                margin-block: 40px;
+            }
+        
+            .timer{
+                width: 220px;
+                height: 220px;
+                font-size: 40px;
+        
+            }
+        
+            .buttons{
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .buttons button{
+                width: 40%;
+                margin: 10px;
+            } 
+        }
+    </style>
+  </head>
+  <body>
+    <div class="bg-zinc-900 text-white min-h-screen">
+        <header class="flex items-center justify-between p-4 bg-zinc-800">
+          <div class="flex items-center space-x-2">
+            <img src="https://www.canva.com/design/DAF9TT-k_-g/i_mjKoijUTfl6Pz1mhw-jA/edit" alt="Logo" class="rounded-full">
+            <span class="text-xl font-bold">Edx</span>
+          </div>
+          <nav class="space-x-4">
+      
+            <a href="/" class="text-yellow-500">Home</a>
+            <a href="/techniques" class="hover:text-yellow-500">Techniques</a>
+            <a href="/pomodoro" class="hover:text-yellow-500">Pomodoro</a>
+            <a href="/reserveday" class="hover:text-yellow-500">Reserve Day</a>
+            <a href="bigfrog" class="hover:text-yellow-500">Big-Frog</a>
+            <a href="/chocolate" class="hover:text-yellow-500">Chocolate</a>
+            <a href="/file_list" class="hover:text-yellow-500">File Viewer</a>
+            <a href="/contact" class="hover:text-yellow-500">Contact</a>
+            <a href="/games" class="hover:text-yellow-500">Games</a>
+            <a href="/edxai/botx" class="hover:text-yellow-500">botX</a>
+            <a href="/edxai/quizx" class="hover:text-yellow-500">quizX</a>
+            {% if user.is_authenticated %}
+            <a href="/profile" class="hover:text-yellow-500">{{user.username}}</a>
+            {% else %}
+            <a href="/accounts/login" class="hover:text-yellow-500">Login</a>
+            {% endif %}
+          </nav>
+        </header> 
+        <div class="container">
+            <div class="timer" style="color: black;">25:00</div>
+            <h1 class="title" id="cmd">Click Start for study time</h1>
+            <div class="buttons">
+                <button class="startBtn" style="--clr:#008000">Start</button>
+                <button class="pauseBtn" style="--clr:#ff0000">Pause</button>
+                <button class="resumeBtn" style="--clr:#5151db">Resume</button>
+                <button class="resetBtn" style="--clr:#ffa500">Reset</button>
+            </div>
+            <div class="pomoCountsDisplay"> 
+                <span class="count">0</span>
+                <p>Pomodors Completed</p>
+            </div>
+        </div>
+
+        <script>
+            const timer = document.querySelector('.timer');
+const title = document.querySelector('.title');
+const startBtn = document.querySelector('.startBtn');
+const pauseBtn = document.querySelector('.pauseBtn');
+const resumeBtn = document.querySelector('.resumeBtn');
+const resetBtn = document.querySelector('.resetBtn');
+const pomoCountsDisplay = document.querySelector('.pomoCountsDisplay');
+
+
+const WORK_TIME = 25 * 60; 
+const BREAK_TIME = 5 * 60;
+let timerID = null;
+let oneRoundcompleted = false; 
+let totalCount = 0;
+let paused = false;
+
+
+const updateTitle = (msg) => {
+    title.textContent = msg;
+}
+
+const saveLocalCounts = () => {
+    let counts = JSON.parse(localStorage.getItem("pomoCounts"));
+    counts !== null ? counts++ : counts = 1;
+    localStorage.setItem("pomoCounts", JSON.stringify(counts));
+}
+
+const countDown = (time) => {
+    return () => {
+        const mins = Math.floor(time/60).toString().padStart(2, '0');
+        const secs = Math.floor(time % 60).toString().padStart(2, '0');
+        timer.textContent = `${mins} : ${secs}`;
+        time--;
+        if( time < 0){
+            stopTimer();
+            if(!oneRoundcompleted){
+                timerID = startTimer(BREAK_TIME);
+                oneRoundcompleted = true;
+                updateTitle("It's Break Time!");
+
+            }
+            else{
+                updateTitle("Succesfully completed 1 round of Pomodoro technique!");
+                setTimeout(() => updateTitle("Start Timer Again!"), 3000);
+                totalCount++;
+                saveLocalCounts();
+                showPomoCounts();
+            }
+        }
+    }
+}
+const startTimer = (startTime) => {
+    if(timerID !== null){
+        stopTimer();
+    }
+    return setInterval(countDown(startTime), 1000);
+}
+
+const stopTimer = () => {
+    clearInterval(timerID);
+    timerID = null;
+}
+
+const getTimeInSeconds = (timeString) => {
+    const[minutes, seconds] = timeString.split(":");
+    return parseInt(minutes * 60) + parseInt(seconds) ; 
+}
+
+startBtn.addEventListener('click', ()=>{
+    timerID = startTimer(WORK_TIME); 
+    updateTitle("It's Study Time!");
+});
+
+resetBtn.addEventListener('click', ()=>{
+    stopTimer();
+    timer.textContent = "25:00";
+    updateTitle("Click start to stat timer");
+});
+
+pauseBtn.addEventListener('click', ()=>{
+    stopTimer();
+    paused = true;
+    updateTitle("Timer Paused");
+});
+
+resumeBtn.addEventListener('click', ()=>{
+   if(paused){
+        const currentTime = getTimeInSeconds(timer.textContent);
+        timerID = startTimer(currentTime);
+        paused = false;
+        (!oneRoundcompleted) ? updateTitle("It's Work Time") : updateTitle("It's Break Time")
+   }
+});
+
+
+const showPomoCounts = () => {
+    const counts = JSON.parse(localStorage.getItem("pompCounts"));
+    console.log(counts);
+     if(totalCount > 0){
+        pomoCountsDisplay.style.display = "flex";
+    } 
+    pomoCountsDisplay.firstElementChild.textContent = totalCount;
+}
+
+showPomoCounts();
+        </script>
+    </body>
+</html>

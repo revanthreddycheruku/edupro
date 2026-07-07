@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+      }
+      
+      td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+      }
+    </style>
+</head>
+<body>
+  <div class="bg-zinc-900 text-white min-h-screen">
+    <header class="flex items-center justify-between p-4 bg-zinc-800">
+      <div class="flex items-center space-x-2">
+        <img src="https://www.canva.com/design/DAF9TT-k_-g/i_mjKoijUTfl6Pz1mhw-jA/edit" alt="Logo" class="rounded-full">
+        <span class="text-xl font-bold">Edx</span>
+      </div>
+      <nav class="space-x-4">
+  
+        <a href="/" class="hover:text-yellow-500">Home</a>
+        <a href="/techniques" class="hover:text-yellow-500">Techniques</a>
+        <a href="/pomodoro" class="hover:text-yellow-500">Pomodoro</a>
+        <a href="/reserveday" class="hover:text-yellow-500">Reserve Day</a>
+        <a href="bigfrog" class="hover:text-yellow-500">Big-Frog</a>
+        <a href="/chocolate" class="hover:text-yellow-500">Chocolate</a>
+        <a href="/file_list" class="text-yellow-500">File Viewer</a>
+        <a href="/contact" class="hover:text-yellow-500">Contact</a>
+        <a href="/games" class="hover:text-yellow-500">Games</a>
+        <a href="/edxai/botx" class="hover:text-yellow-500">botX</a>
+        <a href="/edxai/quizx" class="hover:text-yellow-500">quizX</a>
+        {% if user.is_authenticated %}
+        <a href="/profile" class="hover:text-yellow-500">{{user.username}}</a>
+        {% else %}
+        <a href="/accounts/login" class="hover:text-yellow-500">Login</a>
+        {% endif %}
+      </nav>
+    </header> 
+<h1 style="text-align: center;">File List</h1>
+    <table>
+        <tr>
+          <th>Subject</th>
+          <th>Chapter</th>
+          <th>Download</th>
+        </tr>
+        {% for file in files %}
+        <tr>
+          <td>{{ file.subject }}</td>
+          <td>{{ file.chapter }} </td>
+          <td style="background-color: green;"><a href="{% url 'download_file' file.id %}"><center><button>Download</button></center></a></td>
+        </tr>
+        {% endfor %}
+      </table>
+      
+        </div>
+    </div>
+</body>
+</html>

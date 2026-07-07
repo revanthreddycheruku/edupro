@@ -1,0 +1,69 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div class="bg-zinc-900 text-white min-h-screen">
+  <header class="flex items-center justify-between p-4 bg-zinc-800">
+    <div class="flex items-center space-x-2">
+      <img src="https://www.canva.com/design/DAF9TT-k_-g/i_mjKoijUTfl6Pz1mhw-jA/edit" alt="Logo" class="rounded-full">
+      <span class="text-xl font-bold">Edx</span>
+    </div>
+    <nav class="space-x-4">
+
+      <a href="/" class="text-yellow-500">Home</a>
+      <!--<a href="/techniques" class="hover:text-yellow-500">Techniques</a>-->
+      <a href="/pomodoro" class="hover:text-yellow-500">Pomodoro</a>
+      <a href="/reserveday" class="hover:text-yellow-500">Reserve Day</a>
+      <a href="/bigfrog" class="hover:text-yellow-500">Big-Frog</a>
+      <!--<a href="/chocolate" class="hover:text-yellow-500">Chocolate</a>-->
+      <a href="/file_list" class="hover:text-yellow-500">File Viewer</a>
+      <a href="/contact" class="hover:text-yellow-500">Contact</a>
+      <a href="/games" class="hover:text-yellow-500">Games</a>
+      <a href="/edxai/botx" class="hover:text-yellow-500">botX</a>
+      <a href="/edxai/quizx" class="hover:text-yellow-500">quizX</a>
+      {% if user.is_authenticated %}
+      <a href="/profile" class="hover:text-yellow-500">{{user.username}}</a>
+      {% else %}
+      <a href="/accounts/login" class="hover:text-yellow-500">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="p-8">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold">Edx</h1>
+      <p class="text-yellow-500">insearch of Knowledge</p>
+    </div>
+    <p class="mb-8">The way to learn, with Edx. Faster and better way to learn. Not a revolution but, a change that is required.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+  <div class="bg-zinc-800 p-4 rounded-lg">
+    <a href="/pomodoro"><img src= "https://th.bing.com/th/id/OIG1.oGWkaW3vATzdN0Qj0kTP?w=1024&h=1024&rs=1&pid=ImgDetMain" alt="Pomodoro" class="mb-4 rounded-lg"></a>
+    <h2 class="text-yellow-500">POMODORO</h2>
+    <h3 class="text-xl font-bold mb-2">TIME-TARGETS</h3>
+    <p>The Pomodoro Technique is a time management method based on 25-minute stretches of focused work broken by five-minute breaks. Longer breaks, typically 15 to 30 minutes, are taken after four consecutive work intervals.</p>
+  </div>
+  <div class="bg-zinc-800 p-4 rounded-lg">
+   <a href="bigf"> <img src="https://th.bing.com/th/id/OIG2.8Alo.1GqOM5PIcINvJVw?w=1024&h=1024&rs=1&pid=ImgDetMain" alt="Big-Frog" class="mb-4 rounded-lg"></a>
+    <h2 class="text-yellow-500">BIG-FROG</h2>
+    <h3 class="text-xl font-bold mb-2">FIRST COMES FIRST</h3>
+    <p>"Eat the frog," this oddly named technique actually makes a lot of sense for tapping into productivity, right when you need it most. Using it can also earn you some major headway in your schedule, allowing you to knock out an important task first thing in the morning.</p>
+  </div>
+  <div class="bg-zinc-800 p-4 rounded-lg">
+    <a href="chocolate"><img src="https://th.bing.com/th/id/OIG3.2wX13a9Zm5FcbNjtwlCd?w=1024&h=1024&rs=1&pid=ImgDetMain" alt="Chocolate" class="mb-4 rounded-lg"></a> 
+    <h2 class="text-yellow-500">CHOCOLATE FLAVOUR</h2>
+    <h3 class="text-xl font-bold mb-2">FAVOURITE WAY TO LEARN</h3>
+    <p>Dark chocolate consumption can protect your brain for a lifetime. Dark chocolate improves learning, memory, and focus. Dark chocolate protects the brain against free radical damage. Dark chocolate improves blood flow to the brain.</p>
+  </div>
+  <div class="bg-zinc-800 p-4 rounded-lg">
+    <a href="reserveday"><img src="https://th.bing.com/th/id/OIG2.SquRqwVTWHSFPXBhORLH?pid=ImgGn" alt="Reserve Day" class="mb-4 rounded-lg"></a>
+    <h2 class="text-yellow-500">RESERVE DAY</h2>
+    <h3 class="text-xl font-bold mb-2">LEARN FROM CRICKET</h3>
+    <p>The Reserve Day in the ICC Cricket World Cup is a provision made to ensure that a full match can be completed in case of interruptions due to weather or other unforeseen circumstances. We will complete our study goals without interruptions.</p>
+  </div>
+</div>
+  </main>
+</div>
+  </body>
+</html>

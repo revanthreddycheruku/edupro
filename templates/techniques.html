@@ -1,0 +1,52 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div class="bg-zinc-900 text-white min-h-screen">
+      <header class="flex items-center justify-between p-4 bg-zinc-800">
+        <div class="flex items-center space-x-2">
+          <img src="https://www.canva.com/design/DAF9TT-k_-g/i_mjKoijUTfl6Pz1mhw-jA/edit" alt="Logo" class="rounded-full">
+          <span class="text-xl font-bold">Edx</span>
+        </div>
+        <nav class="space-x-4">
+    
+          <a href="/" class="text-yellow-500">Home</a>
+          <a href="/techniques" class="hover:text-yellow-500">Techniques</a>
+          <a href="/pomodoro" class="hover:text-yellow-500">Pomodoro</a>
+          <a href="/reserveday" class="hover:text-yellow-500">Reserve Day</a>
+          <a href="bigfrog" class="hover:text-yellow-500">Big-Frog</a>
+          <a href="/chocolate" class="hover:text-yellow-500">Chocolate</a>
+          <a href="/file_list" class="hover:text-yellow-500">File Viewer</a>
+          <a href="/contact" class="hover:text-yellow-500">Contact</a>
+          <a href="/edxai/botx" class="hover:text-yellow-500">botX</a>
+          <a href="/edxai/quizx" class="hover:text-yellow-500">quizX</a>
+          {% if user.is_authenticated %}
+          <a href="/profile" class="hover:text-yellow-500">{{user.username}}</a>
+          {% else %}
+          <a href="/accounts/login" class="hover:text-yellow-500">Login</a>
+          {% endif %}
+          <a href="/accounts/logout" class="hover:text-yellow-500">Logout</a>
+        </nav>
+      </header>
+    
+  <div class="p-8">
+    <h1 class="text-3xl font-bold mb-4">Master Cleanse Reliac Heirloom</h1>
+    <p class="mb-8">Whatever cardigan tote bag tumblr hexagon brooklyn asymmetrical gentrify, subway tile poke farm-to-table. Franzen you probably haven't heard of them man bun deep jianbing selfies heirloom.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <img src="https://th.bing.com/th/id/OIG3.4wzGJJlCUCbAk25EYc7j?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Image 1" class="w-full h-auto">
+  <img src="https://th.bing.com/th/id/OIG1.a7iBxUQOWvuUp3Xb1ZYG?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Image 2" class="w-full h-auto">
+  <img src="https://th.bing.com/th/id/OIG1.k3x0oHYZ8J.NX0Ao6eJ1?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Image 3" class="w-full h-auto">
+  <img src="https://th.bing.com/th/id/OIG4.794n.OYApv4X7n.TzTQt?w=270&h=270&c=6&r=0&o=5&dpr=1.3&pid=ImgGn" alt="Image 4" class="w-full h-auto">
+  <img src="https://placehold.co/300x300" alt="Image 5" class="w-full h-auto">
+  <img src="https://placehold.co/300x300" alt="Image 6" class="w-full h-auto">
+  <img src="https://placehold.co/300x300" alt="Image 7" class="w-full h-auto">
+  <img src="https://placehold.co/300x300" alt="Image 8" class="w-full h-auto">
+  <img src="https://placehold.co/300x300" alt="Image 9" class="w-full h-auto">
+</div>
+  </div>
+</div>
+  </body>
+</html>
